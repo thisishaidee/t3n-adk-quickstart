@@ -8,14 +8,46 @@ First authenticated connection to the Terminal3 testnet using the ADK SDK, follo
 - Successfully compiled the reference `z-tenant-flight` contract to a WASM component (`wasm32-wasip2`, 206KB release build)
 - Contract registration currently blocked by a server-side bug (see Bug 3 below)
 
-See screenshots in this repo for proof of each step.
+See screenshots in this repo for proof of each step:
+[connected tenant DID](Screenshot_20260818-002811~3.jpg) and
+[TEE contract WASM build](Screenshot_20260818-043556~3.jpg).
+
+## Status (December 2026)
+
+- Bug 1: fixed in the official docs (November 2026). The Quickstart now states
+  `trustAnchor` is required and shows `resolveTrustAnchor(env)`.
+- Bug 2: fixed in the official docs (November 2026). Set Up Dev Env now shows
+  `tenant.tenant.me()` with a note that `me()` lives on the sub-namespace.
+- Bug 3: unverified. The reference still documents
+  `register({ tail, version, wasm })`, the same shape that failed here. Whether
+  the server now accepts it has not been retested.
+
+## Run it
+
+Requires Node.js 20 or newer. Get a key and test credits from the
+[Terminal3 claim page](https://docs.terminal3.io/developers/adk/get-started/prerequisites/request-test-tokens),
+then follow the official
+[ADK Quickstart](https://docs.terminal3.io/developers/adk/get-started/quickstart).
+
+```bash
+npm install
+cp .env.example .env   # set T3N_SIGNING_KEY in .env, never commit it
+node --env-file=.env --import tsx quickstart.ts
+```
+
+Or export the key in your shell and run `npm start`. The legacy variable name
+`T3N_API_KEY` is still accepted as a fallback, but the value is an Ethereum
+signing key, so the clearer name is `T3N_SIGNING_KEY`. A successful run prints
+`Connected as: did:t3n:...`.
+
+Typecheck with `npm run typecheck`.
 
 ## Bugs found
 
 ### 1. `T3nClient` requires an undocumented `trustAnchor` parameter
 - **Expected:** the Quickstart code sample (no `trustAnchor` field) runs as published
 - **Actual:** throws `T3nConfigError [CONFIG_ERROR]: trustAnchor is required...`
-- **Fix applied:** added `trustAnchor: { unsafe_trust_server: true }`, per the SDK's own error message documenting this as the sanctioned dev/testnet opt-out
+- **Fix applied at the time:** added `trustAnchor: { unsafe_trust_server: true }`, per the SDK's own error message. Current docs say that opt-out is for local dev nodes only, never a hosted node, so `quickstart.ts` now uses `await resolveTrustAnchor("testnet")` instead
 - **Impact:** blocks every developer following the Quickstart exactly as written
 
 ### 2. `tenant.me()` does not exist on `TenantClient`

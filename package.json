@@ -1,0 +1,23 @@
+{
+  "name": "t3n-adk-quickstart",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal3 ADK quickstart submission: first authenticated testnet connection plus documented SDK bugs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx quickstart.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@terminal3/t3n-sdk": "5.50.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

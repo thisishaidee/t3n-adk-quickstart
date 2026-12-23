@@ -10,7 +10,7 @@ First authenticated connection to the Terminal3 testnet using the ADK SDK, follo
 
 See screenshots in this repo for proof of each step:
 [connected tenant DID](screenshots/connected-tenant-did.jpg) and
-[TEE contract WASM build](Screenshot_20260818-043556~3.jpg).
+[TEE contract WASM build](screenshots/tee-contract-wasm-build.jpg).
 
 ## Status (December 2026)
 

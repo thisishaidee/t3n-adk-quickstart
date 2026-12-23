@@ -9,7 +9,7 @@ First authenticated connection to the Terminal3 testnet using the ADK SDK, follo
 - Contract registration currently blocked by a server-side bug (see Bug 3 below)
 
 See screenshots in this repo for proof of each step:
-[connected tenant DID](Screenshot_20260818-002811~3.jpg) and
+[connected tenant DID](screenshots/connected-tenant-did.jpg) and
 [TEE contract WASM build](Screenshot_20260818-043556~3.jpg).
 
 ## Status (December 2026)
